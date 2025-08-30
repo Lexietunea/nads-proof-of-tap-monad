@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proof of Tap — 10 per day</title>
+  <style>
+    :root { --bg:#0b0b12; --card:#15152a; --muted:#8b8ca7; --text:#eef0ff; --accent:#7c5cff; }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; background: radial-gradient(1200px 600px at 20% -10%, #1f1f36 0%, #0b0b12 60%); color:var(--text);}
+    .wrap{max-width:720px; margin:40px auto; padding:0 16px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.05); border-radius:20px; padding:24px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    h1{margin:0 0 8px; font-size:28px}
+    p.sub{margin:0 0 20px; color:var(--muted)}
+    .row{display:flex; gap:12px; flex-wrap:wrap}
+    button{appearance:none; border:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg,#222240,#181830); color:var(--text); padding:12px 16px; border-radius:14px; font-weight:600; cursor:pointer; transition:.2s transform ease, .2s background ease}
+    button:hover{transform:translateY(-1px)}
+    button:disabled{opacity:.6; cursor:not-allowed}
+    .primary{background:linear-gradient(180deg,#7c5cff,#5c3aff)}
+    .statgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:16px}
+    .stat{background:#101022; border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:14px}
+    .label{font-size:12px; color:var(--muted)}
+    .value{font-size:22px; font-weight:800}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, monospace;}
+    .log{margin-top:16px; background:#0f0f20; border:1px solid rgba(255,255,255,.06); border-radius:12px; padding:12px; max-height:180px; overflow:auto; font-size:13px;}
+    a{color:#b9a7ff}
+  </style>
+</head>  <div class="wrap">
+    <div class="card">
+      <h1>Proof of Tap</h1>
+      <p class="sub">Each tap is an on‑chain transaction. You can tap <strong>10 times per 24 hours</strong>.</p>
+
+      <div class="row" style="margin-bottom:12px">
+        <button id="connectBtn">Connect Wallet</button>
+        <button id="tapBtn" class="primary" disabled>Tap (on‑chain)</button>
+        <button id="refreshBtn" disabled>Refresh</button>
+      </div>
+
+      <div id="netWarn" class="sub" style="display:none; margin-bottom:8px"></div>
+
+      <div class="statgrid">
+        <div class="stat"><div class="label">Status</div><div id="status" class="value">Not connected</div></div>
+        <div class="stat"><div class="label">Taps left (today)</div><div id="left" class="value">–</div></div>
+        <div class="stat"><div class="label">Your address</div><div id="addr" class="value mono">–</div></div>
+        <div class="stat"><div class="label">Next reset in</div><div id="reset" class="value">–</div></div>
+      </div>
+
+      <div class="log" id="log"></div>
+
+      <p class="sub" style="margin-top:10px">
+      
+      </p>
+    </div>  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
